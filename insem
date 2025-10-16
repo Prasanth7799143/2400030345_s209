@@ -1,0 +1,66 @@
+import React, { useState } from 'react';
+import './ProductList.css';
+
+function ProductList() {
+  const [products] = useState([
+    {
+      id: 1,
+      name: 'Product 1',
+      price: 19.99,
+      shortDesc: 'This is a short description.',
+      longDesc: 'This is a longer description of the product.',
+      image: 'https://via.placeholder.com/150',
+    },
+    {
+      id: 2,
+      name: 'Product 2',
+      price: 29.99,
+      shortDesc: 'Another short description.',
+      longDesc: 'Another longer description of the product.',
+      image: 'https://via.placeholder.com/150',
+    },
+  ]);
+
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [popupVisible, setPopupVisible] = useState(false);
+
+  const handleProductClick = (product) => {
+    setSelectedProduct(product);
+    setPopupVisible(true);
+  };
+
+  const handleClosePopup = () => {
+    setPopupVisible(false);
+    setSelectedProduct(null);
+  };
+
+  return (
+    <div className="product-list">
+      <h2>Products</h2>
+      <ul>
+        {products.map((product) => (
+          <li key={product.id}>
+            <h3>{product.name}</h3>
+            <p>Price: ${product.price}</p>
+            <p>{product.shortDesc}</p>
+            <button onClick={() => handleProductClick(product)}>View Details</button>
+          </li>
+        ))}
+      </ul>
+
+      {popupVisible && selectedProduct && (
+        <div className="popup-overlay">
+          <div className="popup">
+            <h2>{selectedProduct.name}</h2>
+            <img src={selectedProduct.image} alt={selectedProduct.name} />
+            <p>Price: ${selectedProduct.price}</p>
+            <p>{selectedProduct.longDesc}</p>
+            <button onClick={handleClosePopup}>Close</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default ProductList;
